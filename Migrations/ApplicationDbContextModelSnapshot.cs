@@ -49,6 +49,30 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.ToTable("Employees");
             });
+
+        modelBuilder.Entity("EmployeeManagerApp.Models.Equipment", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Category")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("ItemName")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<decimal>("Price")
+                    .HasColumnType("decimal(18,2)");
+
+                b.HasKey("Id");
+
+                b.ToTable("Equipment");
+            });
 #pragma warning restore 612, 618
     }
 }
